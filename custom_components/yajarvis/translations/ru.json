@@ -16,6 +16,13 @@
         "data": {
           "password": "Пароль панели"
         }
+      },
+      "discovered": {
+        "title": "Найдена колонка с YaJarvis",
+        "description": "Модель {model}, адрес {host}. Введите пароль панели: он нужен только для входа и не сохраняется.",
+        "data": {
+          "password": "Пароль панели"
+        }
       }
     },
     "error": {
@@ -25,8 +32,11 @@
     },
     "abort": {
       "already_configured": "Эта колонка уже подключена",
-      "reauth_successful": "Вход выполнен"
-    }
+      "reauth_successful": "Вход выполнен",
+      "cannot_connect": "Колонка не отвечает",
+      "not_yajarvis": "Это не YaJarvis"
+    },
+    "flow_title": "{name}"
   },
   "entity": {
     "binary_sensor": {

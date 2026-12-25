@@ -1,13 +1,16 @@
 from datetime import timedelta
+from ipaddress import ip_address
 
 from homeassistant.components import conversation
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
 from homeassistant.core import Context
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 import pytest
+from pytest_socket import socket_allow_hosts
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 DOMAIN = "yajarvis"
@@ -178,3 +181,46 @@ async def test_session(hass, panel, entry):
     await hass.async_block_till_done()
     assert entry.data["session"] == "s3" and entry.state is ConfigEntryState.LOADED
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+def seen(panel, host=None, name="YaJarvis", **props):
+    return ZeroconfServiceInfo(
+        ip_address=ip_address(host or panel.host), ip_addresses=[ip_address(host or panel.host)], port=panel.port,
+        hostname="yajarvis.local.", type="_http._tcp.local.", name=f"{name}._http._tcp.local.",
+        properties=props or {"path": "/", "model": "mini2", "version": "0.11.5"},
+    )
+
+
+async def discover(hass, info):
+    return await hass.config_entries.flow.async_init(DOMAIN, context={"source": "zeroconf"}, data=info)
+
+
+async def test_discovery(hass, panel):
+    assert await async_setup_component(hass, "homeassistant", {})
+    assert (await discover(hass, seen(panel, path="/")))["reason"] == "not_yajarvis"
+    r = await discover(hass, seen(panel))
+    assert r["step_id"] == "discovered"
+    assert (await discover(hass, seen(panel)))["reason"] == "already_in_progress"
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], {"password": "nope"})
+    assert r["errors"] == {"base": "invalid_auth"}
+    r = await hass.config_entries.flow.async_configure(r["flow_id"], {"password": "right"})
+    assert r["data"] == {"host": panel.host, "port": panel.port, "mdns": "YaJarvis", "session": "s1"}
+    assert r["result"].unique_id is None
+    await hass.async_block_till_done()
+    assert (await discover(hass, seen(panel)))["reason"] == "already_configured"
+
+
+async def test_address_change(hass, panel, entry):
+    socket_allow_hosts(["127.0.0.1", "127.0.0.2", "127.0.0.3"])
+    # Добавленная вручную колонка запоминает своё имя в сети.
+    assert (await discover(hass, seen(panel)))["reason"] == "already_configured"
+    assert entry.data["mdns"] == "YaJarvis"
+    # Старый адрес жив: колонка с тем же именем на другом адресе — чужая, запись не трогаем.
+    r = await discover(hass, seen(panel, host="127.0.0.2"))
+    assert entry.data["host"] == panel.host and r.get("reason") != "already_configured"
+    # Старый адрес молчит: переезжаем.
+    hass.config_entries.async_update_entry(entry, data={**entry.data, "host": "127.0.0.3", "port": 1})
+    assert (await discover(hass, seen(panel)))["reason"] == "already_configured"
+    await hass.async_block_till_done()
+    assert (entry.data["host"], entry.data["port"]) == (panel.host, panel.port)
+    assert entry.state is ConfigEntryState.LOADED

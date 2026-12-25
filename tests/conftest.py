@@ -43,6 +43,8 @@ class Panel:
             resp = web.json_response({"ok": True})
             resp.set_cookie("jarvis_session", self.session)
             return resp
+        if r.path == "/healthz":
+            return web.json_response({"ready": True, "version": "0.11.5", "mic": True})
         if r.cookies.get("jarvis_session") != self.session:
             return web.json_response({"error": "Нужен вход"}, status=401)
         if r.method != "GET":

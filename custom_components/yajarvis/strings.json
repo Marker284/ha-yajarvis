@@ -16,6 +16,13 @@
         "data": {
           "password": "Panel password"
         }
+      },
+      "discovered": {
+        "title": "YaJarvis speaker found",
+        "description": "Model {model}, address {host}. Enter the panel password: it is only used to sign in and is not stored.",
+        "data": {
+          "password": "Panel password"
+        }
       }
     },
     "error": {
@@ -25,8 +32,11 @@
     },
     "abort": {
       "already_configured": "Already configured",
-      "reauth_successful": "Signed in"
-    }
+      "reauth_successful": "Signed in",
+      "cannot_connect": "The speaker is unreachable",
+      "not_yajarvis": "Not a YaJarvis speaker"
+    },
+    "flow_title": "{name}"
   },
   "entity": {
     "binary_sensor": {

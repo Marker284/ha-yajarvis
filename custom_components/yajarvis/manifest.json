@@ -1,7 +1,6 @@
 {
   "domain": "yajarvis",
   "name": "YaJarvis",
-  "after_dependencies": ["assist_pipeline"],
   "codeowners": ["@Marker284"],
   "config_flow": true,
   "dependencies": ["conversation"],
@@ -10,6 +9,6 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/Marker284/ha-yajarvis/issues",
   "requirements": [],
-  "version": "0.2.0",
+  "version": "0.2.1",
   "zeroconf": [{"type": "_http._tcp.local.", "name": "yajarvis*"}]
 }

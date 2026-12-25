@@ -1,4 +1,13 @@
+<p align="center"><img src="docs/hero.png" alt="Карточки YaJarvis на панели Home Assistant: плеер, состояние Джарвиса, команды и громкость голоса" width="100%"></p>
+
 # YaJarvis для Home Assistant
+
+[![release](https://img.shields.io/github/v/release/Marker284/ha-yajarvis?color=23232e&labelColor=14141b&style=flat-square)](https://github.com/Marker284/ha-yajarvis/releases/latest)
+[![hassfest](https://img.shields.io/github/actions/workflow/status/Marker284/ha-yajarvis/hassfest.yml?color=23232e&labelColor=14141b&style=flat-square&label=hassfest)](https://github.com/Marker284/ha-yajarvis/actions)
+[![license](https://img.shields.io/badge/license-MIT-23232e?color=23232e&labelColor=14141b&style=flat-square)](LICENSE)
+
+[![Добавить в Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Marker284&repository=ha-yajarvis&category=integration)
+[![Подключить колонку](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=yajarvis)
 
 Управление Яндекс Станцией с [YaJarvis](https://github.com/newfpv/YaJarvis) из Home Assistant: музыка, объявления голосом, Джарвис в Assist, кнопки и датчики. Всё идёт по домашней сети, без облака и дополнительных пакетов.
 
@@ -63,3 +72,5 @@ data:
 ## Требования
 
 Home Assistant 2026.3 или новее, YaJarvis 0.11 или новее. Проверено на Станции Мини 2.
+
+Логотип использует значок «home» из [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0). На картинке демо-данные. Проект неофициальный, лицензия MIT.

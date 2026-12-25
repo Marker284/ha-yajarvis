@@ -1,0 +1,17 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Версия тега совпадает с manifest.json
+        run: test "v$(jq -r .version custom_components/yajarvis/manifest.json)" = "$GITHUB_REF_NAME"
+      - run: cd custom_components/yajarvis && zip -r ../../yajarvis.zip . -x '*__pycache__*'
+      - run: gh release create "$GITHUB_REF_NAME" yajarvis.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

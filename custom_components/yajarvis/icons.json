@@ -1,0 +1,13 @@
+{
+  "entity": {
+    "binary_sensor": {"talking": {"default": "mdi:account-voice"}, "timers_ringing": {"default": "mdi:bell-ring"}},
+    "button": {"talk": {"default": "mdi:microphone-message"}, "stop": {"default": "mdi:stop"}, "dismiss_timer": {"default": "mdi:bell-off"}},
+    "conversation": {"assistant": {"default": "mdi:robot-happy"}},
+    "notify": {"announce": {"default": "mdi:bullhorn"}},
+    "number": {"voice_volume": {"default": "mdi:account-voice"}},
+    "select": {"profile": {"default": "mdi:account-switch"}},
+    "sensor": {"phase": {"default": "mdi:robot"}, "timers": {"default": "mdi:timer-outline"}, "last_question": {"default": "mdi:comment-question"}, "last_answer": {"default": "mdi:comment-text"}, "memory_free": {"default": "mdi:memory"}},
+    "switch": {"microphone": {"default": "mdi:microphone", "state": {"off": "mdi:microphone-off"}}, "wake": {"default": "mdi:ear-hearing"}}
+  },
+  "services": {"announce": {"service": "mdi:bullhorn"}, "ask": {"service": "mdi:robot-happy"}, "set_timer": {"service": "mdi:timer-plus"}}
+}

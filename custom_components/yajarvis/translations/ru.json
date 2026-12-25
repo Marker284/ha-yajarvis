@@ -1,0 +1,180 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "YaJarvis",
+        "description": "Адрес и пароль панели YaJarvis. Пароль нужен только для входа и не сохраняется.",
+        "data": {
+          "host": "Адрес колонки",
+          "port": "Порт",
+          "password": "Пароль панели"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Войти заново",
+        "description": "Вход на «{name}» закончился.",
+        "data": {
+          "password": "Пароль панели"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Неверный пароль панели",
+      "cannot_connect": "По этому адресу колонка не отвечает",
+      "refused": "Колонка отказала: {error}"
+    },
+    "abort": {
+      "already_configured": "Эта колонка уже подключена",
+      "reauth_successful": "Вход выполнен"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "talking": {
+        "name": "Разговор"
+      },
+      "timers_ringing": {
+        "name": "Сигнал таймера"
+      }
+    },
+    "button": {
+      "talk": {
+        "name": "Поговорить"
+      },
+      "stop": {
+        "name": "Стоп"
+      },
+      "dismiss_timer": {
+        "name": "Выключить сигнал"
+      }
+    },
+    "conversation": {
+      "assistant": {
+        "name": "Ассистент"
+      }
+    },
+    "notify": {
+      "announce": {
+        "name": "Объявление"
+      }
+    },
+    "number": {
+      "voice_volume": {
+        "name": "Громкость голоса"
+      }
+    },
+    "select": {
+      "profile": {
+        "name": "Ассистент"
+      }
+    },
+    "sensor": {
+      "phase": {
+        "name": "Состояние",
+        "state": {
+          "idle": "Ждёт",
+          "listening": "Слушает",
+          "thinking": "Думает",
+          "speaking": "Говорит",
+          "alarm": "Сигнал",
+          "error": "Ошибка",
+          "bluetooth": "Bluetooth"
+        }
+      },
+      "timers": {
+        "name": "Таймеры"
+      },
+      "last_question": {
+        "name": "Последний вопрос"
+      },
+      "last_answer": {
+        "name": "Последний ответ"
+      },
+      "temperature": {
+        "name": "Температура"
+      },
+      "wifi": {
+        "name": "Сигнал Wi-Fi"
+      },
+      "memory_free": {
+        "name": "Свободная память"
+      }
+    },
+    "switch": {
+      "microphone": {
+        "name": "Микрофон"
+      },
+      "wake": {
+        "name": "Слово активации"
+      }
+    }
+  },
+  "services": {
+    "announce": {
+      "name": "Объявить",
+      "description": "Произносит текст голосом ассистента.",
+      "fields": {
+        "message": {
+          "name": "Текст",
+          "description": "Что сказать."
+        },
+        "volume": {
+          "name": "Громкость",
+          "description": "Только для этого объявления."
+        },
+        "profile": {
+          "name": "Ассистент",
+          "description": "Имя или id, чьим голосом говорить."
+        },
+        "chime": {
+          "name": "Сигнал",
+          "description": "Звук перед объявлением."
+        },
+        "rewrite": {
+          "name": "Своими словами",
+          "description": "Ассистент перескажет текст сам."
+        },
+        "config_entry_id": {
+          "name": "Колонка",
+          "description": "Нужно, только если колонок несколько."
+        }
+      }
+    },
+    "ask": {
+      "name": "Спросить",
+      "description": "Передаёт вопрос или команду и возвращает ответ.",
+      "fields": {
+        "text": {
+          "name": "Текст",
+          "description": "Вопрос или команда."
+        },
+        "speak": {
+          "name": "Вслух",
+          "description": "Ещё и произнести ответ."
+        },
+        "config_entry_id": {
+          "name": "Колонка",
+          "description": "Нужно, только если колонок несколько."
+        }
+      }
+    },
+    "set_timer": {
+      "name": "Поставить таймер",
+      "description": "Запускает таймер на колонке, до 24 часов.",
+      "fields": {
+        "duration": {
+          "name": "Время",
+          "description": "На сколько."
+        },
+        "label": {
+          "name": "Название",
+          "description": "Для чего он."
+        },
+        "config_entry_id": {
+          "name": "Колонка",
+          "description": "Нужно, только если колонок несколько."
+        }
+      }
+    }
+  }
+}

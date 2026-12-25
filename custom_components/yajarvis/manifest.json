@@ -1,0 +1,14 @@
+{
+  "domain": "yajarvis",
+  "name": "YaJarvis",
+  "after_dependencies": ["assist_pipeline"],
+  "codeowners": ["@Marker284"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/Marker284/ha-yajarvis",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Marker284/ha-yajarvis/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

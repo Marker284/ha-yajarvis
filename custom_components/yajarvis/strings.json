@@ -1,0 +1,180 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "YaJarvis",
+        "description": "Address and password of the YaJarvis panel. The password is only used to sign in and is not stored.",
+        "data": {
+          "host": "Speaker address",
+          "port": "Port",
+          "password": "Panel password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The session for {name} has expired.",
+        "data": {
+          "password": "Panel password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong panel password",
+      "cannot_connect": "The speaker is unreachable at this address",
+      "refused": "The speaker refused: {error}"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reauth_successful": "Signed in"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "talking": {
+        "name": "Conversation"
+      },
+      "timers_ringing": {
+        "name": "Timer ringing"
+      }
+    },
+    "button": {
+      "talk": {
+        "name": "Talk"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "dismiss_timer": {
+        "name": "Dismiss timer"
+      }
+    },
+    "conversation": {
+      "assistant": {
+        "name": "Assistant"
+      }
+    },
+    "notify": {
+      "announce": {
+        "name": "Announcement"
+      }
+    },
+    "number": {
+      "voice_volume": {
+        "name": "Voice volume"
+      }
+    },
+    "select": {
+      "profile": {
+        "name": "Assistant"
+      }
+    },
+    "sensor": {
+      "phase": {
+        "name": "Phase",
+        "state": {
+          "idle": "Idle",
+          "listening": "Listening",
+          "thinking": "Thinking",
+          "speaking": "Speaking",
+          "alarm": "Alarm",
+          "error": "Error",
+          "bluetooth": "Bluetooth"
+        }
+      },
+      "timers": {
+        "name": "Timers"
+      },
+      "last_question": {
+        "name": "Last question"
+      },
+      "last_answer": {
+        "name": "Last answer"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "wifi": {
+        "name": "Wi-Fi signal"
+      },
+      "memory_free": {
+        "name": "Free memory"
+      }
+    },
+    "switch": {
+      "microphone": {
+        "name": "Microphone"
+      },
+      "wake": {
+        "name": "Wake word"
+      }
+    }
+  },
+  "services": {
+    "announce": {
+      "name": "Announce",
+      "description": "Speaks a text with the assistant's voice.",
+      "fields": {
+        "message": {
+          "name": "Text",
+          "description": "What to say."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "For this announcement only."
+        },
+        "profile": {
+          "name": "Assistant",
+          "description": "Name or id, whose voice to use."
+        },
+        "chime": {
+          "name": "Chime",
+          "description": "Play a sound first."
+        },
+        "rewrite": {
+          "name": "Rephrase",
+          "description": "Let the assistant rephrase the text."
+        },
+        "config_entry_id": {
+          "name": "Speaker",
+          "description": "Only needed if you have several."
+        }
+      }
+    },
+    "ask": {
+      "name": "Ask",
+      "description": "Sends a question or a command and returns the answer.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "Question or command."
+        },
+        "speak": {
+          "name": "Speak",
+          "description": "Also say the answer aloud."
+        },
+        "config_entry_id": {
+          "name": "Speaker",
+          "description": "Only needed if you have several."
+        }
+      }
+    },
+    "set_timer": {
+      "name": "Set timer",
+      "description": "Starts a timer on the speaker, up to 24 hours.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long."
+        },
+        "label": {
+          "name": "Label",
+          "description": "What it is for."
+        },
+        "config_entry_id": {
+          "name": "Speaker",
+          "description": "Only needed if you have several."
+        }
+      }
+    }
+  }
+}

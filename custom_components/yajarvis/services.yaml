@@ -1,0 +1,48 @@
+announce:
+  fields:
+    message:
+      required: true
+      selector:
+        text:
+          multiline: true
+    volume:
+      selector:
+        number:
+          min: 10
+          max: 100
+          step: 10
+          unit_of_measurement: "%"
+    profile:
+      selector:
+        text:
+    chime:
+      selector:
+        boolean:
+    rewrite:
+      selector:
+        boolean:
+    config_entry_id: &entry
+      selector:
+        config_entry:
+          integration: yajarvis
+ask:
+  fields:
+    text:
+      required: true
+      selector:
+        text:
+    speak:
+      default: false
+      selector:
+        boolean:
+    config_entry_id: *entry
+set_timer:
+  fields:
+    duration:
+      required: true
+      selector:
+        duration:
+    label:
+      selector:
+        text:
+    config_entry_id: *entry

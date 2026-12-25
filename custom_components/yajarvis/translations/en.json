@@ -107,6 +107,14 @@
       "wake": {
         "name": "Wake word"
       }
+    },
+    "text": {
+      "say": {
+        "name": "Say"
+      },
+      "command": {
+        "name": "Command"
+      }
     }
   },
   "services": {

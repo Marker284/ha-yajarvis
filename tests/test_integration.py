@@ -124,6 +124,9 @@ async def test_controls(hass, panel, entry):
     for k in ("talk", "stop", "dismiss_timer"):
         await call(hass, "button", "press", eid(hass, entry, "button", k))
     await call(hass, "notify", "send_message", eid(hass, entry, "notify", "announce"), message="Стирка готова")
+    for k in ("say", "command"):
+        await call(hass, "text", "set_value", eid(hass, entry, "text", k), value="эй")
+        assert hass.states.get(eid(hass, entry, "text", k)).state == ""
     await call(hass, DOMAIN, "announce", message="Ужин", volume=20)
     await call(hass, DOMAIN, "set_timer", duration={"minutes": 5}, label="чай")
     assert [b for _, b in panel.calls] == [
@@ -135,6 +138,8 @@ async def test_controls(hass, panel, entry):
         {"action": "stop"},
         {"action": "timer", "op": "dismiss"},
         {"text": "Стирка готова"},
+        {"text": "эй"},
+        {"text": "эй", "speak": True},
         {"text": "Ужин", "volume": 2},
         {"action": "timer", "op": "add", "seconds": 300, "label": "чай"},
     ]
